@@ -1,0 +1,155 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Campus Feedback</title>
+
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #f2f4f8;
+      margin: 0;
+      padding: 40px 15px;
+    }
+
+    .container {
+      max-width: 500px;
+      margin: auto;
+      background: white;
+      padding: 25px;
+      border-radius: 12px;
+      box-shadow: 0 4px 15px #00000015;
+    }
+
+    h1 {
+      text-align: center;
+      color: #243b55;
+    }
+
+    label {
+      display: block;
+      margin-top: 15px;
+      font-weight: bold;
+    }
+
+    input, textarea {
+      width: 100%;
+      box-sizing: border-box;
+      padding: 12px;
+      margin-top: 7px;
+      border: 1px solid #ccc;
+      border-radius: 6px;
+      font-size: 15px;
+    }
+
+    textarea {
+      resize: vertical;
+    }
+
+    button {
+      width: 100%;
+      margin-top: 20px;
+      padding: 12px;
+      background: #243b55;
+      color: white;
+      border: none;
+      border-radius: 6px;
+      cursor: pointer;
+      font-size: 16px;
+    }
+
+    button:hover {
+      background: #345879;
+    }
+
+    #message {
+      margin-top: 15px;
+      font-weight: bold;
+    }
+
+    #result {
+      margin-top: 15px;
+      padding: 12px;
+      background: #f2f4f8;
+      border-radius: 6px;
+      overflow-wrap: anywhere;
+    }
+  </style>
+</head>
+
+<body>
+  <div class="container">
+    <h1>Campus Feedback</h1>
+
+    <form id="feedbackForm">
+      <label for="name">Name</label>
+      <input type="text" id="name"
+        required maxlength="60">
+
+      <label for="email">Email</label>
+      <input type="email" id="email"
+        required maxlength="100">
+
+      <label for="feedback">Feedback</label>
+      <textarea id="feedback" rows="5"
+        required minlength="10" maxlength="500"
+        placeholder="Enter 10 to 500 characters"></textarea>
+
+      <button type="submit">Submit Feedback</button>
+    </form>
+
+    <p id="message" role="status"></p>
+    <div id="result"></div>
+  </div>
+
+  <script>
+    const form = document.getElementById("feedbackForm");
+    const nameInput = document.getElementById("name");
+    const emailInput = document.getElementById("email");
+    const feedbackInput = document.getElementById("feedback");
+
+    const message = document.getElementById("message");
+    const result = document.getElementById("result");
+
+    form.addEventListener("submit", function(event) {
+      event.preventDefault();
+
+      message.textContent = "";
+      result.textContent = "";
+
+      const name = nameInput.value.trim();
+      const email = emailInput.value.trim();
+      const feedback = feedbackInput.value.trim();
+
+      if (!name || !email || !feedback) {
+        message.textContent = "Please complete all fields.";
+        return;
+      }
+
+      if (!emailInput.validity.valid) {
+        message.textContent = "Please enter a valid email address.";
+        return;
+      }
+
+      if (feedback.length < 10 || feedback.length > 500) {
+        message.textContent =
+          "Feedback must be between 10 and 500 characters.";
+        return;
+      }
+
+      message.textContent = "Feedback submitted successfully!";
+
+      // Safe output: user input is displayed as text,
+      // not interpreted as HTML.
+      result.textContent =
+        "Name: " + name +
+        "\nEmail: " + email +
+        "\nFeedback: " + feedback;
+
+      result.style.whiteSpace = "pre-wrap";
+    });
+  </script>
+</body>
+</html>
